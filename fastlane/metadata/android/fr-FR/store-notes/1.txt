@@ -1,0 +1,1 @@
+Première version : imprime fichiers PDF et images sur une PeriPage A40, en Bluetooth ou en USB, depuis l'appli, par un partage, ou comme imprimante du système. Sans réseau, sans compte.

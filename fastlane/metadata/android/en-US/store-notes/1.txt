@@ -1,0 +1,1 @@
+First version: prints PDF files and pictures on a PeriPage A40, over Bluetooth or USB, from the app itself, from a share, or as a system printer. No network, no account.
