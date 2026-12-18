@@ -17,4 +17,6 @@
     <string name="failed">Non imprimé : %1$s</string>
     <string name="print_failed">L\'impression a échoué.</string>
     <string name="how_to">Depuis n\'importe quelle application, l\'imprimante figure aussi dans le menu « Imprimer », une fois ce service d\'impression activé dans les paramètres du système (Appareils connectés, Impression).\n\nRien ne quitte le téléphone, sinon vers l\'imprimante, par USB ou Bluetooth : cette application n\'a pas accès au réseau.</string>
+    <string name="privacy_policy">Règles de confidentialité</string>
+    <string name="language_tag">fr</string>
 </resources>

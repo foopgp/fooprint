@@ -18,4 +18,7 @@
     <string name="failed">Not printed: %1$s</string>
     <string name="print_failed">The print failed.</string>
     <string name="how_to">From any application, the printer is also in the “Print” menu, once this print service is turned on in the system settings (Connected devices, Printing).\n\nNothing leaves the phone except to the printer, by USB or Bluetooth: this application has no network access.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <!-- the site's language prefix for this catalogue; English is served at the root -->
+    <string name="language_tag">en</string>
 </resources>

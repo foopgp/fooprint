@@ -16,4 +16,6 @@
     <string name="failed">No impreso: %1$s</string>
     <string name="print_failed">La impresión ha fallado.</string>
     <string name="how_to">Desde cualquier aplicación, la impresora aparece también en el menú «Imprimir», una vez activado este servicio de impresión en los ajustes del sistema (Dispositivos conectados, Impresión).\n\nNada sale del teléfono salvo hacia la impresora, por USB o Bluetooth: esta aplicación no tiene acceso a la red.</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="language_tag">es</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="failed">Nie wydrukowano: %1$s</string>
     <string name="print_failed">Drukowanie nie powiodło się.</string>
     <string name="how_to">Z każdej aplikacji drukarka jest też dostępna w menu „Drukuj”, gdy ta usługa drukowania zostanie włączona w ustawieniach systemu (Połączone urządzenia, Drukowanie).\n\nNic nie opuszcza telefonu poza drogą do drukarki, przez USB lub Bluetooth: ta aplikacja nie ma dostępu do sieci.</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="language_tag">pl</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="failed">Не напечатано: %1$s</string>
     <string name="print_failed">Печать не удалась.</string>
     <string name="how_to">Из любого приложения принтер доступен и в меню «Печать», когда эта служба печати включена в настройках системы (Подключённые устройства, Печать).\n\nНичто не покидает телефон, кроме как на принтер, по USB или Bluetooth: у приложения нет доступа к сети.</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="language_tag">ru</string>
 </resources>

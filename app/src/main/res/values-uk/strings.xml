@@ -16,4 +16,6 @@
     <string name="failed">Не надруковано: %1$s</string>
     <string name="print_failed">Друк не вдався.</string>
     <string name="how_to">З будь-якого застосунку принтер є також у меню «Друк», щойно цю службу друку ввімкнено в налаштуваннях системи (Підключені пристрої, Друк).\n\nНіщо не залишає телефон, окрім як до принтера, через USB або Bluetooth: застосунок не має доступу до мережі.</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="language_tag">uk</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="failed">Yazdırılmadı: %1$s</string>
     <string name="print_failed">Yazdırma başarısız oldu.</string>
     <string name="how_to">Bu yazdırma hizmeti sistem ayarlarında (Bağlı cihazlar, Yazdırma) etkinleştirildiğinde yazıcı, her uygulamanın “Yazdır” menüsünde de bulunur.\n\nHiçbir şey telefondan yazıcıya gitmek dışında çıkmaz, USB ya da Bluetooth ile: bu uygulamanın ağ erişimi yoktur.</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="language_tag">tr</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="failed">Nicht gedruckt: %1$s</string>
     <string name="print_failed">Der Druck ist fehlgeschlagen.</string>
     <string name="how_to">Aus jeder App ist der Drucker auch im Menü „Drucken“ zu finden, sobald dieser Druckdienst in den Systemeinstellungen aktiviert ist (Verbundene Geräte, Drucken).\n\nNichts verlässt das Telefon außer zum Drucker, per USB oder Bluetooth: Diese App hat keinen Netzwerkzugriff.</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="language_tag">de</string>
 </resources>

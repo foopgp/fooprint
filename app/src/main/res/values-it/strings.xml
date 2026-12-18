@@ -16,4 +16,6 @@
     <string name="failed">Non stampato: %1$s</string>
     <string name="print_failed">La stampa non è riuscita.</string>
     <string name="how_to">Da qualsiasi applicazione, la stampante compare anche nel menu «Stampa», una volta attivato questo servizio di stampa nelle impostazioni del sistema (Dispositivi connessi, Stampa).\n\nNulla lascia il telefono se non verso la stampante, via USB o Bluetooth: questa applicazione non ha accesso alla rete.</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="language_tag">it</string>
 </resources>

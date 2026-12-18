@@ -81,6 +81,11 @@ class MainActivity : Activity() {
         })
         status = text(16f)
         text(14f).text = getString(R.string.how_to)
+        // The store asks for a privacy policy reachable from the application: it is the application's own page, in its language.
+        column.addView(Button(this).apply {
+            text = getString(R.string.privacy_policy)
+            setOnClickListener { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyPage()))) } }
+        })
 
         val scroll = ScrollView(this).apply { addView(column) }
         // Edge to edge since Android 15: the page keeps clear of the bars itself.
@@ -128,6 +133,12 @@ class MainActivity : Activity() {
         // Once: turning the phone must not print it again.
         intent?.action = null
         uri?.let { print(it) }
+    }
+
+    /** The site serves English at its root and every other language under its own tag. */
+    private fun privacyPage(): String {
+        val tag = getString(R.string.language_tag)
+        return "https://foodjis.foopgp.org" + (if (tag == "en") "" else "/$tag") + "/fooprint/"
     }
 
     private fun showDensity() {
