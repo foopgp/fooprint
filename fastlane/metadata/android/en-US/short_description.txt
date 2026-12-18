@@ -1,0 +1,1 @@
+Print over USB or Bluetooth on printers with no real Android driver.

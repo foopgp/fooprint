@@ -1,0 +1,10 @@
+fooprint prints from an Android phone on printers their makers left without a real Android driver. The first one supported is the PeriPage A40, an A4 thermal printer.
+
+• The printer is plugged into the phone over USB, or paired over Bluetooth in the phone's settings.
+• Print a PDF or a picture from the application, or from any other application by sharing the file to fooprint.
+• Turn the service on once (Settings › Connected devices › Printing), and the printer is in the Print menu of every application.
+• A test page, and the darkness of the print, from 0 to 5.
+
+No network permission, no account, no advertising: what you print leaves the phone only for the printer. Bluetooth printers are those already paired in the system's settings: no scanning, no location.
+
+fooprint is free software under the GPL-3.0 licence, published by the foopgp association.
