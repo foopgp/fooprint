@@ -32,8 +32,10 @@ sealed class Port {
 
     class Usb(val device: UsbDevice) : Port() {
         override val id get() = "usb:" + device.deviceName
+        /** "PeriPage Printer" + "Printer" said once, and the way it is plugged: Bluetooth names its own. */
         override val name get() = listOfNotNull(device.manufacturerName, device.productName)
-            .joinToString(" ").ifBlank { device.deviceName }
+            .flatMap { it.split(' ') }.filter { it.isNotBlank() }.distinct()
+            .joinToString(" ").ifBlank { device.deviceName } + " USB"
     }
 
     class Bluetooth(val device: BluetoothDevice, override val name: String) : Port() {
