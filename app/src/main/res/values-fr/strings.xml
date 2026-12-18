@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Impression A40</string>
+    <string name="app_name">fooprint</string>
     <string name="no_printer">Aucune imprimante branchée. Branchez l\'A40 sur la prise USB du téléphone.</string>
     <string name="printer_found">Imprimante : %1$s</string>
     <string name="usb_refused">L\'accès à l\'imprimante n\'a pas été autorisé.</string>
     <string name="density">Densité : %1$d (de 0 à 5)</string>
     <string name="choose_file">Imprimer une image ou un PDF</string>
     <string name="test_page">Imprimer une page de test</string>
-    <string name="test_line">Impression A40 — densité %1$d</string>
+    <string name="test_line">fooprint — densité %1$d</string>
     <string name="busy">Une impression est en cours.</string>
     <string name="printing">Impression de %1$s…</string>
     <string name="printing_page">Impression de %1$s, page %2$d sur %3$d…</string>

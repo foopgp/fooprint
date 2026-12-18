@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">A40 print</string>
+    <string name="app_name">fooprint</string>
     <string name="printer_name">PeriPage A40</string>
     <string name="no_printer">No printer plugged in. Plug the A40 into the phone\'s USB port.</string>
     <string name="printer_found">Printer: %1$s</string>
@@ -8,7 +8,7 @@
     <string name="density">Darkness: %1$d (0 to 5)</string>
     <string name="choose_file">Print an image or a PDF</string>
     <string name="test_page">Print a test page</string>
-    <string name="test_line">A40 print — darkness %1$d</string>
+    <string name="test_line">fooprint — darkness %1$d</string>
     <string name="busy">A print is under way.</string>
     <string name="printing">Printing %1$s…</string>
     <string name="printing_page">Printing %1$s, page %2$d of %3$d…</string>

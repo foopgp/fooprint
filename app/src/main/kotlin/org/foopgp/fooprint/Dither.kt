@@ -1,4 +1,4 @@
-package org.foopgp.a40print
+package org.foopgp.fooprint
 
 /**
  * Grey to one bit a dot. A thermal head prints black or nothing: greys,

@@ -11,11 +11,11 @@ val appVersionName = "0.1.0"
 val trial: String = (findProperty("try") as String?)?.let { it } ?: ""
 
 android {
-    namespace = "org.foopgp.a40print"
+    namespace = "org.foopgp.fooprint"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.foopgp.a40print"
+        applicationId = "org.foopgp.fooprint"
         minSdk = 24
         targetSdk = 36
         versionCode = appVersionCode
@@ -43,7 +43,7 @@ android {
         getByName("release") {
             signingConfig = signingConfigs.findByName("upload")
                 ?: signingConfigs.getByName("debug").also {
-                    logger.warn("a40print: no keystore.properties, the release is signed with the DEBUG key")
+                    logger.warn("fooprint: no keystore.properties, the release is signed with the DEBUG key")
                 }
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

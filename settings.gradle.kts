@@ -4,5 +4,5 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google() ; mavenCentral() }
 }
-rootProject.name = "a40print"
+rootProject.name = "fooprint"
 include(":app")

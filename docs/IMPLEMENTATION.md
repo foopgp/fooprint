@@ -21,7 +21,7 @@ driver sends them so, and that is what was verified on the printer.
 
 ## Two ways in
 
-- `A40PrintService`, Android's print framework: any application's "Print"
+- `FooprintService`, Android's print framework: any application's "Print"
   hands over a PDF. The printer is offered for A4, 203 dpi, monochrome, no
   margins. A `PrintJob` is only touched on the main thread; cancellation is
   kept in a set the printing thread reads, and takes effect between pages.

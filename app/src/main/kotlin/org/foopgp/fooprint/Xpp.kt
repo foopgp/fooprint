@@ -1,4 +1,4 @@
-package org.foopgp.a40print
+package org.foopgp.fooprint
 
 import java.io.ByteArrayOutputStream
 

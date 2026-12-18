@@ -1,4 +1,4 @@
-package org.foopgp.a40print
+package org.foopgp.fooprint
 
 import android.os.Handler
 import android.os.Looper
@@ -12,10 +12,10 @@ import android.printservice.PrinterDiscoverySession
 import java.io.File
 
 /**
- * The printer in Android's own "Print" menu: any application that prints
+ * The printers in Android's own "Print" menu: any application that prints
  * hands us a PDF, which goes to the printer page by page.
  */
-class A40PrintService : PrintService() {
+class FooprintService : PrintService() {
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -97,7 +97,7 @@ class A40PrintService : PrintService() {
         }
 
         private fun current(): List<PrinterInfo> =
-            UsbPrinter.plugged(this@A40PrintService).map { device ->
+            UsbPrinter.plugged(this@FooprintService).map { device ->
                 val name = listOfNotNull(device.manufacturerName, device.productName).joinToString(" ")
                     .ifBlank { getString(R.string.printer_name) }
                 info(generatePrinterId(device.deviceName), name, false)

@@ -41,7 +41,7 @@
         </activity>
 
         <service
-            android:name=".A40PrintService"
+            android:name=".FooprintService"
             android:exported="true"
             android:permission="android.permission.BIND_PRINT_SERVICE">
             <intent-filter>

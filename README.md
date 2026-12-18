@@ -1,7 +1,8 @@
-# A40 print
+# fooprint
 
-An Android print service and a small application for the PeriPage / Munbyn
-**A40** thermal A4 printer, plugged into the phone's USB port.
+An Android print service and a small application for printers their makers
+left without a real driver. The first one: the PeriPage / Munbyn **A40**
+thermal A4 printer, plugged into the phone's USB port.
 
 - Any application prints to it through Android's own **Print** menu, once the
   service is turned on (Settings, Connected devices, Printing).
@@ -20,7 +21,7 @@ A JDK 17 or newer and the Android SDK (platform 36).
 
 ```sh
 ./gradlew :app:testDebugUnitTest   # the protocol and the dithering, no phone needed
-./gradlew :app:assembleDebug       # org.foopgp.a40print.dev, debug key
+./gradlew :app:assembleDebug       # org.foopgp.fooprint.dev, debug key
 ./gradlew :app:bundleRelease       # for Google Play, with keystore.properties
 ```
 

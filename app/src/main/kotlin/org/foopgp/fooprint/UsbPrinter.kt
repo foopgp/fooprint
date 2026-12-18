@@ -1,4 +1,4 @@
-package org.foopgp.a40print
+package org.foopgp.fooprint
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -46,7 +46,7 @@ class UsbPrinter(private val usb: UsbManager, val device: UsbDevice) {
     companion object {
         private const val CHUNK = 16384
         private const val TIMEOUT_MS = 10_000
-        private const val ASK = "org.foopgp.a40print.USB_PERMISSION"
+        private const val ASK = "org.foopgp.fooprint.USB_PERMISSION"
 
         fun printerPort(device: UsbDevice): Pair<UsbInterface, UsbEndpoint>? {
             for (i in 0 until device.interfaceCount) {
