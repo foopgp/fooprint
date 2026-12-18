@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sheet coming out of a printer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF2B3A55" android:pathData="M4,18h40v16h-6v-6H10v6H4z" />
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF2B3A55" android:strokeWidth="2"
+        android:pathData="M12,28h24v16H12z" />
+    <path android:fillColor="#FF2B3A55" android:pathData="M15,33h18v2H15zM15,38h12v2H15z" />
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FF2B3A55" android:strokeWidth="2"
+        android:pathData="M14,4h20v14H14z" />
+</vector>
