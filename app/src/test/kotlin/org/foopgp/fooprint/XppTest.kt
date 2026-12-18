@@ -26,6 +26,22 @@ class XppTest {
         assertEquals(16 + 5 + 3 * 8 + rows + 3 + 4, out.size)
     }
 
+    /** Over Bluetooth: an init before each block, then the rows one by one, the same bytes otherwise. */
+    @Test fun `the pieces are the page a row at a time`() {
+        val rows = 300
+        val raster = Xpp.Raster(2, rows, ByteArray(2 * rows) { it.toByte() })
+        val pieces = Xpp.pieces(raster, density = 3).toList()
+        // Two blocks: init, header, rows; then feed and end.
+        assertEquals(2 + 255 + 2 + 45 + 1, pieces.size)
+        assertEquals("10FFFE01" + "00".repeat(12) + "10FF100003", hex(pieces[0]))
+        assertEquals("1D76300002000000".replaceRange(12, 14, "FF"), hex(pieces[1]))
+        assertEquals("0001", hex(pieces[2]))
+        assertEquals("1D76300002002D00", hex(pieces[258]))
+        assertEquals("1B4A50" + "10FFFE45", hex(pieces.last()))
+        val rowsSent = pieces.filter { it.size == 2 }.flatMap { it.toList() }.toByteArray()
+        assertArrayEquals(raster.bits, rowsSent)
+    }
+
     @Test fun `density is kept between 0 and 5`() {
         val out = Xpp.page(Xpp.Raster(1, 1, ByteArray(1)), density = 9)
         assertEquals(5, out[16 + 4].toInt())

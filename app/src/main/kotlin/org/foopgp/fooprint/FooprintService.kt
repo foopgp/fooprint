@@ -32,7 +32,7 @@ class FooprintService : PrintService() {
 
     override fun onPrintJobQueued(job: PrintJob) {
         val wanted = job.info.printerId?.localId
-        val device = UsbPrinter.plugged(this).firstOrNull { it.deviceName == wanted }
+        val port = Ports.all(this).firstOrNull { it.id == wanted }
             ?: return job.fail(getString(R.string.no_printer)).let { }
         val data = job.document.data ?: return job.fail(getString(R.string.print_failed)).let { }
         // The document is read here, on the main thread's word, and kept in a
@@ -51,17 +51,19 @@ class FooprintService : PrintService() {
         job.start()
         val id = job.id
         val density = Settings.density(this)
-        UsbPrinter.open(this, device) { printer ->
-            if (printer == null) {
+        Ports.permit(this, port) { allowed ->
+            if (!allowed) {
                 pdf.delete()
-                return@open job.fail(getString(R.string.usb_refused)).let { }
+                return@permit main.post { job.fail(getString(R.string.access_refused)) }.let { }
             }
             Thread {
                 val failed = runCatching {
-                    android.os.ParcelFileDescriptor.open(pdf, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                        Pages.pdf(fd) { _, _, raster ->
-                            if (id in stopped) throw InterruptedException()
-                            printer.send(Xpp.page(raster, density))
+                    Ports.connect(this, port).use { link ->
+                        android.os.ParcelFileDescriptor.open(pdf, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+                            Pages.pdf(fd) { _, _, raster ->
+                                if (id in stopped) throw InterruptedException()
+                                Ports.print(link, raster, density)
+                            }
                         }
                     }
                 }.exceptionOrNull()
@@ -97,10 +99,8 @@ class FooprintService : PrintService() {
         }
 
         private fun current(): List<PrinterInfo> =
-            UsbPrinter.plugged(this@FooprintService).map { device ->
-                val name = listOfNotNull(device.manufacturerName, device.productName).joinToString(" ")
-                    .ifBlank { getString(R.string.printer_name) }
-                info(generatePrinterId(device.deviceName), name, false)
+            Ports.all(this@FooprintService).map { port ->
+                info(generatePrinterId(port.id), port.name.ifBlank { getString(R.string.printer_name) }, false)
             }
 
         override fun onStartPrinterDiscovery(priorityList: List<PrinterId>) {

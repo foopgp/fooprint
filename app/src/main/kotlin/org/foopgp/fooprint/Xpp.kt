@@ -4,7 +4,8 @@ import java.io.ByteArrayOutputStream
 
 /**
  * The PeriPage A40's own protocol, "XPP", as the CUPS filter of
- * printer-driver-peripage-a40 writes it (docs/XPP-protocol.md there).
+ * printer-driver-peripage-a40 writes it (XPP-protocol.md there), and as
+ * bitrate16/peripage-python sends it over Bluetooth.
  */
 object Xpp {
 
@@ -24,21 +25,49 @@ object Xpp {
         }
     }
 
-    /** One page, from init to end of print, as the filter sends it. */
+    private val INIT = byteArrayOf(0x10, 0xFF.toByte(), 0xFE.toByte(), 0x01) + ByteArray(12)
+    private val FEED = byteArrayOf(0x1B, 0x4A, 0x50)
+    private val END = byteArrayOf(0x10, 0xFF.toByte(), 0xFE.toByte(), 0x45)
+
+    private fun density(level: Int) = byteArrayOf(0x10, 0xFF.toByte(), 0x10, 0x00, level.coerceIn(0, 5).toByte())
+
+    private fun header(rowBytes: Int, rows: Int) =
+        byteArrayOf(0x1D, 0x76, 0x30, 0x00, rowBytes.toByte(), 0x00, rows.toByte(), 0x00)
+
+    /** One page, from init to end of print, in one piece: what goes down USB. */
     fun page(raster: Raster, density: Int = DEFAULT_DENSITY): ByteArray {
         val out = ByteArrayOutputStream(raster.bits.size + 64)
-        out.write(byteArrayOf(0x10, 0xFF.toByte(), 0xFE.toByte(), 0x01) + ByteArray(12))
-        out.write(byteArrayOf(0x10, 0xFF.toByte(), 0x10, 0x00, density.coerceIn(0, 5).toByte()))
+        out.write(INIT)
+        out.write(density(density))
         var y = 0
         while (y < raster.rows) {
             val rows = minOf(MAX_CHUNK_ROWS, raster.rows - y)
-            out.write(byteArrayOf(0x1D, 0x76, 0x30, 0x00, raster.rowBytes.toByte(), 0x00, rows.toByte(), 0x00))
+            out.write(header(raster.rowBytes, rows))
             out.write(raster.bits, y * raster.rowBytes, rows * raster.rowBytes)
             y += rows
         }
         // About 80 dots, for the sheet to clear the head.
-        out.write(byteArrayOf(0x1B, 0x4A, 0x50))
-        out.write(byteArrayOf(0x10, 0xFF.toByte(), 0xFE.toByte(), 0x45))
+        out.write(FEED)
+        out.write(END)
         return out.toByteArray()
+    }
+
+    /**
+     * The same page in pieces, a row at a time: over Bluetooth nothing holds
+     * the sender back, and the printer's buffer overflows. Each block starts
+     * from an init, as peripage-python does.
+     */
+    fun pieces(raster: Raster, density: Int = DEFAULT_DENSITY): Sequence<ByteArray> = sequence {
+        var y = 0
+        while (y < raster.rows) {
+            val rows = minOf(MAX_CHUNK_ROWS, raster.rows - y)
+            yield(INIT + density(density))
+            yield(header(raster.rowBytes, rows))
+            for (r in y until y + rows) {
+                yield(raster.bits.copyOfRange(r * raster.rowBytes, (r + 1) * raster.rowBytes))
+            }
+            y += rows
+        }
+        yield(FEED + END)
     }
 }

@@ -2,9 +2,12 @@
 <resources>
     <string name="app_name">fooprint</string>
     <string name="printer_name">PeriPage A40</string>
-    <string name="no_printer">No printer plugged in. Plug the A40 into the phone\'s USB port.</string>
-    <string name="printer_found">Printer: %1$s</string>
-    <string name="usb_refused">Access to the printer was not allowed.</string>
+    <string name="no_printer">No printer. Plug it into the phone\'s USB port, or pair it in the system\'s Bluetooth settings.</string>
+    <string name="no_printer_bluetooth_refused">No printer plugged in, and Bluetooth printers cannot be listed: access to nearby devices was not allowed.</string>
+    <string name="printers">Printer:</string>
+    <string name="via_usb">%1$s (USB)</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">Access to the printer was not allowed.</string>
     <string name="density">Darkness: %1$d (0 to 5)</string>
     <string name="choose_file">Print an image or a PDF</string>
     <string name="test_page">Print a test page</string>
@@ -15,5 +18,5 @@
     <string name="printed">Printed: %1$s</string>
     <string name="failed">Not printed: %1$s</string>
     <string name="print_failed">The print failed.</string>
-    <string name="how_to">From any application, the printer is also in the “Print” menu, once this print service is turned on in the system settings (Connected devices, Printing).\n\nNothing leaves the phone except through its USB port: this application has no network access.</string>
+    <string name="how_to">From any application, the printer is also in the “Print” menu, once this print service is turned on in the system settings (Connected devices, Printing).\n\nNothing leaves the phone except to the printer, by USB or Bluetooth: this application has no network access.</string>
 </resources>

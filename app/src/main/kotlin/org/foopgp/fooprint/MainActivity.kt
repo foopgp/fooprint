@@ -1,5 +1,6 @@
 package org.foopgp.fooprint
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Typeface
@@ -10,20 +11,24 @@ import android.provider.OpenableColumns
 import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
 
 /**
- * One page: whether the printer is there, how dark it prints, a test page,
- * and a file to print -- chosen here, or shared from another application.
- * Everything else prints through Android's own "Print" menu.
+ * One page: which printer, how dark it prints, a test page, and a file to
+ * print -- chosen here, or shared from another application. Everything else
+ * prints through Android's own "Print" menu.
  */
 class MainActivity : Activity() {
 
     private lateinit var status: TextView
     private lateinit var printerLine: TextView
+    private lateinit var choices: RadioGroup
     private lateinit var densityLine: TextView
+    private var ports: List<Port> = emptyList()
     private var busy = false
 
     override fun onCreate(state: Bundle?) {
@@ -41,8 +46,12 @@ class MainActivity : Activity() {
 
         text(22f, bold = true).text = getString(R.string.app_name)
         printerLine = text(16f)
+        choices = RadioGroup(this).also { column.addView(it) }
+        choices.setOnCheckedChangeListener { _, checked ->
+            ports.getOrNull(checked)?.let { Settings.setPrinter(this, it.id) }
+        }
         densityLine = text(16f)
-        val density = SeekBar(this).apply {
+        column.addView(SeekBar(this).apply {
             max = 5
             progress = Settings.density(this@MainActivity)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -53,8 +62,7 @@ class MainActivity : Activity() {
                 override fun onStartTrackingTouch(bar: SeekBar) = Unit
                 override fun onStopTrackingTouch(bar: SeekBar) = Unit
             })
-        }
-        column.addView(density)
+        })
         column.addView(Button(this).apply {
             text = getString(R.string.choose_file)
             setOnClickListener {
@@ -74,16 +82,18 @@ class MainActivity : Activity() {
 
         val scroll = ScrollView(this).apply { addView(column) }
         // Edge to edge since Android 15: the page keeps clear of the bars itself.
-        scroll.setOnApplyWindowInsetsListener { v, insets ->
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            }
-            insets
-        }
+        scroll.setOnApplyWindowInsetsListener { v, insets -> Insets.pad(v, insets) }
         setContentView(scroll)
         showDensity()
+        if (!Ports.bluetoothAllowed(this) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), ASK_BLUETOOTH)
+        }
         handle(intent)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        showPrinters()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -93,7 +103,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        showPrinter()
+        showPrinters()
     }
 
     @Deprecated("The platform's own, without AndroidX")
@@ -103,7 +113,7 @@ class MainActivity : Activity() {
     }
 
     private fun handle(intent: Intent?) {
-        showPrinter()
+        showPrinters()
         val uri: Uri? = when (intent?.action) {
             Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= 33) {
                 intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -122,41 +132,55 @@ class MainActivity : Activity() {
         densityLine.text = getString(R.string.density, Settings.density(this))
     }
 
-    private fun showPrinter() {
-        val found = UsbPrinter.plugged(this).firstOrNull()
-        printerLine.text = if (found == null) {
-            getString(R.string.no_printer)
-        } else {
-            getString(R.string.printer_found, listOfNotNull(found.manufacturerName, found.productName).joinToString(" ").ifBlank { found.deviceName })
+    private fun showPrinters() {
+        ports = Ports.all(this)
+        choices.removeAllViews()
+        printerLine.text = when {
+            ports.isNotEmpty() -> getString(R.string.printers)
+            Ports.bluetoothAllowed(this) -> getString(R.string.no_printer)
+            else -> getString(R.string.no_printer_bluetooth_refused)
         }
+        val chosen = Settings.printer(this)
+        ports.forEachIndexed { i, port ->
+            choices.addView(RadioButton(this).apply {
+                id = i
+                text = getString(if (port is Port.Usb) R.string.via_usb else R.string.via_bluetooth, port.name)
+            })
+        }
+        val at = ports.indexOfFirst { it.id == chosen }.takeIf { it >= 0 } ?: 0
+        if (ports.isNotEmpty()) choices.check(at)
     }
+
+    private fun chosen(): Port? = ports.getOrNull(choices.checkedRadioButtonId) ?: ports.firstOrNull()
 
     private fun say(text: String) = runOnUiThread { status.text = text }
 
     /** [uri] null prints the test page. */
     private fun print(uri: Uri?) {
         if (busy) return say(getString(R.string.busy))
-        val device = UsbPrinter.plugged(this).firstOrNull() ?: return say(getString(R.string.no_printer))
+        val port = chosen() ?: return say(getString(R.string.no_printer))
         val what = uri?.let { nameOf(it) } ?: getString(R.string.test_page)
         busy = true
         say(getString(R.string.printing, what))
-        UsbPrinter.open(this, device) { printer ->
-            if (printer == null) {
+        Ports.permit(this, port) { allowed ->
+            if (!allowed) {
                 busy = false
-                return@open say(getString(R.string.usb_refused))
+                return@permit say(getString(R.string.access_refused))
             }
             val density = Settings.density(this)
             Thread {
                 val failed = runCatching {
-                    when {
-                        uri == null -> printer.send(Xpp.page(Pages.test(getString(R.string.test_line, density)), density))
-                        isPdf(uri) -> contentResolver.openFileDescriptor(uri, "r")!!.use { fd ->
-                            Pages.pdf(fd) { i, n, raster ->
-                                say(getString(R.string.printing_page, what, i + 1, n))
-                                printer.send(Xpp.page(raster, density))
+                    Ports.connect(this, port).use { link ->
+                        when {
+                            uri == null -> Ports.print(link, Pages.test(getString(R.string.test_line, density)), density)
+                            isPdf(uri) -> contentResolver.openFileDescriptor(uri, "r")!!.use { fd ->
+                                Pages.pdf(fd) { i, n, raster ->
+                                    say(getString(R.string.printing_page, what, i + 1, n))
+                                    Ports.print(link, raster, density)
+                                }
                             }
+                            else -> Ports.print(link, Pages.image(this, uri), density)
                         }
-                        else -> printer.send(Xpp.page(Pages.image(this, uri), density))
                     }
                 }.exceptionOrNull()
                 busy = false
@@ -177,5 +201,17 @@ class MainActivity : Activity() {
 
     private companion object {
         const val PICK = 1
+        const val ASK_BLUETOOTH = 2
+    }
+}
+
+/** Apart, so that Android 10 does not meet WindowInsets.Type while loading the page. */
+private object Insets {
+    fun pad(v: android.view.View, insets: WindowInsets): WindowInsets {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bars = insets.getInsets(WindowInsets.Type.systemBars())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+        }
+        return insets
     }
 }
