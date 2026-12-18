@@ -131,11 +131,16 @@ object Ports {
 
     /** Sends a page the way [link] wants it. */
     fun print(link: Link, raster: Xpp.Raster, density: Int) {
-        if (!link.paced) return link.write(Xpp.page(raster, density))
-        for (piece in Xpp.pieces(raster, density)) {
-            link.write(piece)
-            Thread.sleep(ROW_PAUSE_MS)
+        val start = System.currentTimeMillis()
+        if (!link.paced) {
+            link.write(Xpp.page(raster, density))
+        } else {
+            for (piece in Xpp.pieces(raster, density)) {
+                link.write(piece)
+                Thread.sleep(ROW_PAUSE_MS)
+            }
         }
+        android.util.Log.i("fooprint", "page of ${raster.rows} rows sent in ${System.currentTimeMillis() - start} ms")
     }
 
     fun printerPort(device: UsbDevice): Pair<UsbInterface, UsbEndpoint>? {
@@ -198,7 +203,9 @@ object Ports {
             runCatching { adapter(context)?.cancelDiscovery() }
             socket = try {
                 device.createRfcommSocketToServiceRecord(SPP).also { it.connect() }
+                    .also { android.util.Log.i("fooprint", "connected to ${device.address} by the serial port profile") }
             } catch (first: IOException) {
+                android.util.Log.i("fooprint", "serial port profile refused (${first.message}), trying channel 1")
                 // What peripage-python does: channel 1, without asking which.
                 try {
                     (device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType)

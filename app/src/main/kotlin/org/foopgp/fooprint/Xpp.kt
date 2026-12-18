@@ -53,18 +53,22 @@ object Xpp {
     }
 
     /**
-     * The same page in pieces, a row at a time: over Bluetooth nothing holds
-     * the sender back, and the printer's buffer overflows. Each block starts
-     * from an init, as peripage-python does.
+     * The same page in pieces, a row at a time, as peripage-python sends it
+     * over Bluetooth, where nothing holds the sender back and the printer's
+     * buffer overflows: each block starts from an init, and every row is as
+     * wide as the head, padded with white.
      */
     fun pieces(raster: Raster, density: Int = DEFAULT_DENSITY): Sequence<ByteArray> = sequence {
+        val wide = HEAD_DOTS / 8
         var y = 0
         while (y < raster.rows) {
             val rows = minOf(MAX_CHUNK_ROWS, raster.rows - y)
             yield(INIT + density(density))
-            yield(header(raster.rowBytes, rows))
+            yield(header(wide, rows))
             for (r in y until y + rows) {
-                yield(raster.bits.copyOfRange(r * raster.rowBytes, (r + 1) * raster.rowBytes))
+                val row = ByteArray(wide)
+                System.arraycopy(raster.bits, r * raster.rowBytes, row, 0, raster.rowBytes)
+                yield(row)
             }
             y += rows
         }

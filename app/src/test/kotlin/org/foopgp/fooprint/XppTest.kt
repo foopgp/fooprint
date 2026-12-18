@@ -26,7 +26,7 @@ class XppTest {
         assertEquals(16 + 5 + 3 * 8 + rows + 3 + 4, out.size)
     }
 
-    /** Over Bluetooth: an init before each block, then the rows one by one, the same bytes otherwise. */
+    /** Over Bluetooth: an init before each block, then the rows one by one, each as wide as the head. */
     @Test fun `the pieces are the page a row at a time`() {
         val rows = 300
         val raster = Xpp.Raster(2, rows, ByteArray(2 * rows) { it.toByte() })
@@ -34,11 +34,11 @@ class XppTest {
         // Two blocks: init, header, rows; then feed and end.
         assertEquals(2 + 255 + 2 + 45 + 1, pieces.size)
         assertEquals("10FFFE01" + "00".repeat(12) + "10FF100003", hex(pieces[0]))
-        assertEquals("1D76300002000000".replaceRange(12, 14, "FF"), hex(pieces[1]))
-        assertEquals("0001", hex(pieces[2]))
-        assertEquals("1D76300002002D00", hex(pieces[258]))
+        assertEquals("1D763000D800FF00", hex(pieces[1]))
+        assertEquals("0001" + "00".repeat(214), hex(pieces[2]))
+        assertEquals("1D763000D8002D00", hex(pieces[258]))
         assertEquals("1B4A50" + "10FFFE45", hex(pieces.last()))
-        val rowsSent = pieces.filter { it.size == 2 }.flatMap { it.toList() }.toByteArray()
+        val rowsSent = pieces.filter { it.size == 216 }.flatMap { it.take(2) }.toByteArray()
         assertArrayEquals(raster.bits, rowsSent)
     }
 

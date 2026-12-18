@@ -29,6 +29,8 @@ class MainActivity : Activity() {
     private lateinit var choices: RadioGroup
     private lateinit var densityLine: TextView
     private var ports: List<Port> = emptyList()
+    /** Each radio button's id, given by the platform: an id of 0 left them unable to be checked. */
+    private var byButton: Map<Int, Port> = emptyMap()
     private var busy = false
 
     override fun onCreate(state: Bundle?) {
@@ -48,7 +50,7 @@ class MainActivity : Activity() {
         printerLine = text(16f)
         choices = RadioGroup(this).also { column.addView(it) }
         choices.setOnCheckedChangeListener { _, checked ->
-            ports.getOrNull(checked)?.let { Settings.setPrinter(this, it.id) }
+            byButton[checked]?.let { Settings.setPrinter(this, it.id) }
         }
         densityLine = text(16f)
         column.addView(SeekBar(this).apply {
@@ -141,17 +143,19 @@ class MainActivity : Activity() {
             else -> getString(R.string.no_printer_bluetooth_refused)
         }
         val chosen = Settings.printer(this)
-        ports.forEachIndexed { i, port ->
-            choices.addView(RadioButton(this).apply {
-                id = i
+        byButton = ports.associateBy { port ->
+            val button = RadioButton(this).apply {
+                id = android.view.View.generateViewId()
                 text = getString(if (port is Port.Usb) R.string.via_usb else R.string.via_bluetooth, port.name)
-            })
+            }
+            choices.addView(button)
+            button.id
         }
-        val at = ports.indexOfFirst { it.id == chosen }.takeIf { it >= 0 } ?: 0
-        if (ports.isNotEmpty()) choices.check(at)
+        (byButton.entries.firstOrNull { it.value.id == chosen } ?: byButton.entries.firstOrNull())
+            ?.let { choices.check(it.key) }
     }
 
-    private fun chosen(): Port? = ports.getOrNull(choices.checkedRadioButtonId) ?: ports.firstOrNull()
+    private fun chosen(): Port? = byButton[choices.checkedRadioButtonId] ?: ports.firstOrNull()
 
     private fun say(text: String) = runOnUiThread { status.text = text }
 
@@ -184,6 +188,7 @@ class MainActivity : Activity() {
                     }
                 }.exceptionOrNull()
                 busy = false
+                failed?.let { android.util.Log.w(TAG, "print to ${port.id} failed", it) }
                 say(if (failed == null) getString(R.string.printed, what) else getString(R.string.failed, failed.message ?: failed.toString()))
             }.start()
         }
@@ -202,6 +207,7 @@ class MainActivity : Activity() {
     private companion object {
         const val PICK = 1
         const val ASK_BLUETOOTH = 2
+        const val TAG = "fooprint"
     }
 }
 
