@@ -4,7 +4,6 @@
     <string name="no_printer">Aucune imprimante. Branchez-la sur la prise USB du téléphone, ou associez-la dans les réglages Bluetooth du système.</string>
     <string name="no_printer_bluetooth_refused">Aucune imprimante branchée, et les imprimantes Bluetooth ne peuvent être listées : l\'accès aux appareils à proximité n\'a pas été autorisé.</string>
     <string name="printers">Imprimante :</string>
-    <string name="via_usb">%1$s (USB)</string>
     <string name="via_bluetooth">%1$s (Bluetooth)</string>
     <string name="access_refused">L\'accès à l\'imprimante n\'a pas été autorisé.</string>
     <string name="density">Densité : %1$d (de 0 à 5)</string>

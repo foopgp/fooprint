@@ -34,7 +34,7 @@ sealed class Port {
         override val id get() = "usb:" + device.deviceName
         /** "PeriPage Printer" + "Printer" said once, and the way it is plugged: Bluetooth names its own. */
         override val name get() = listOfNotNull(device.manufacturerName, device.productName)
-            .flatMap { it.split(' ') }.filter { it.isNotBlank() }.distinct()
+            .flatMap { usbWords(it) }.distinct()
             .joinToString(" ").ifBlank { device.deviceName } + " USB"
     }
 
@@ -42,6 +42,13 @@ sealed class Port {
         override val id get() = "bt:" + device.address
     }
 }
+
+/**
+ * The words of a USB string descriptor: printers pad theirs with NULs or
+ * odd spaces, which would keep "Printer" and "Printer" apart.
+ */
+internal fun usbWords(s: String): List<String> =
+    s.filterNot { it.isISOControl() }.split(Regex("[\\s\\u00A0]+")).filter { it.isNotEmpty() }
 
 /** Something to write a print to, a page after another. */
 interface Link : Closeable {

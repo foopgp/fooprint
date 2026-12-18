@@ -146,7 +146,7 @@ class MainActivity : Activity() {
         byButton = ports.associateBy { port ->
             val button = RadioButton(this).apply {
                 id = android.view.View.generateViewId()
-                text = getString(if (port is Port.Usb) R.string.via_usb else R.string.via_bluetooth, port.name)
+                text = if (port is Port.Usb) port.name else getString(R.string.via_bluetooth, port.name)
             }
             choices.addView(button)
             button.id

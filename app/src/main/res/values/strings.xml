@@ -5,7 +5,6 @@
     <string name="no_printer">No printer. Plug it into the phone\'s USB port, or pair it in the system\'s Bluetooth settings.</string>
     <string name="no_printer_bluetooth_refused">No printer plugged in, and Bluetooth printers cannot be listed: access to nearby devices was not allowed.</string>
     <string name="printers">Printer:</string>
-    <string name="via_usb">%1$s (USB)</string>
     <string name="via_bluetooth">%1$s (Bluetooth)</string>
     <string name="access_refused">Access to the printer was not allowed.</string>
     <string name="density">Darkness: %1$d (0 to 5)</string>
