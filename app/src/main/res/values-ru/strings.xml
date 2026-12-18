@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Нет принтера. Подключите его к USB-порту телефона или выполните сопряжение в настройках Bluetooth системы.</string>
+    <string name="no_printer_bluetooth_refused">Принтер не подключён, а принтеры Bluetooth невозможно показать: доступ к устройствам поблизости не разрешён.</string>
+    <string name="printers">Принтер:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">Доступ к принтеру не разрешён.</string>
+    <string name="density">Насыщенность: %1$d (от 0 до 5)</string>
+    <string name="choose_file">Напечатать изображение или PDF</string>
+    <string name="test_page">Напечатать тестовую страницу</string>
+    <string name="test_line">fooprint — насыщенность %1$d</string>
+    <string name="busy">Печать уже идёт.</string>
+    <string name="printing">Печать %1$s…</string>
+    <string name="printing_page">Печать %1$s, страница %2$d из %3$d…</string>
+    <string name="printed">Напечатано: %1$s</string>
+    <string name="failed">Не напечатано: %1$s</string>
+    <string name="print_failed">Печать не удалась.</string>
+    <string name="how_to">Из любого приложения принтер доступен и в меню «Печать», когда эта служба печати включена в настройках системы (Подключённые устройства, Печать).\n\nНичто не покидает телефон, кроме как на принтер, по USB или Bluetooth: у приложения нет доступа к сети.</string>
+</resources>

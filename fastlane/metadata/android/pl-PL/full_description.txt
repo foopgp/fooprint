@@ -1,0 +1,10 @@
+fooprint drukuje z telefonu z Androidem na drukarkach, które producenci zostawili bez prawdziwego sterownika dla Androida. Pierwsza obsługiwana to PeriPage A40, termiczna drukarka A4.
+
+• Drukarkę podłącza się do telefonu przez USB albo paruje przez Bluetooth w ustawieniach telefonu.
+• Drukuj PDF lub obraz z aplikacji albo z dowolnej innej aplikacji, udostępniając plik do fooprint.
+• Włącz usługę raz (Ustawienia › Połączone urządzenia › Drukowanie), a drukarka pojawi się w menu Drukuj każdej aplikacji.
+• Strona testowa i intensywność wydruku, od 0 do 5.
+
+Żadnego uprawnienia sieciowego, żadnego konta, żadnych reklam: to, co drukujesz, opuszcza telefon tylko po to, by trafić do drukarki. Drukarki Bluetooth to te już sparowane w ustawieniach systemu: bez wyszukiwania, bez lokalizacji.
+
+fooprint to wolne oprogramowanie na licencji GPL-3.0, wydane przez stowarzyszenie foopgp.

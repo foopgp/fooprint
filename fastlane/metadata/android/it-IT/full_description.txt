@@ -1,0 +1,10 @@
+fooprint stampa da un telefono Android su stampanti che i produttori hanno lasciato senza un vero driver Android. La prima supportata è la PeriPage A40, stampante termica A4.
+
+• La stampante si collega al telefono via USB, o si associa via Bluetooth nelle impostazioni del telefono.
+• Stampa un PDF o un'immagine dall'applicazione, o da qualsiasi altra applicazione condividendo il file con fooprint.
+• Attiva il servizio una volta (Impostazioni › Dispositivi connessi › Stampa) e la stampante compare nel menu Stampa di tutte le applicazioni.
+• Una pagina di prova, e l'intensità della stampa, da 0 a 5.
+
+Nessun permesso di rete, nessun account, nessuna pubblicità: ciò che stampi lascia il telefono solo per andare alla stampante. Le stampanti Bluetooth sono quelle già associate nelle impostazioni del sistema: nessuna ricerca, nessuna posizione.
+
+fooprint è software libero con licenza GPL-3.0, pubblicato dall'associazione foopgp.

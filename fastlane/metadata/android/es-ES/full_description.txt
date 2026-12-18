@@ -1,0 +1,10 @@
+fooprint imprime desde un teléfono Android en impresoras que sus fabricantes dejaron sin un verdadero controlador Android. La primera compatible es la PeriPage A40, impresora térmica A4.
+
+• La impresora se conecta al teléfono por USB, o se empareja por Bluetooth en los ajustes del teléfono.
+• Imprima un PDF o una imagen desde la aplicación, o desde cualquier otra aplicación compartiendo el archivo con fooprint.
+• Active el servicio una vez (Ajustes › Dispositivos conectados › Impresión) y la impresora aparece en el menú Imprimir de todas las aplicaciones.
+• Una página de prueba, y la intensidad de la impresión, de 0 a 5.
+
+Ningún permiso de red, ninguna cuenta, ninguna publicidad: lo que imprime solo sale del teléfono para ir a la impresora. Las impresoras Bluetooth son las ya emparejadas en los ajustes del sistema: sin búsqueda, sin ubicación.
+
+fooprint es software libre bajo licencia GPL-3.0, publicado por la asociación foopgp.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Nenhuma impressora. Ligue-a à porta USB do telefone ou emparelhe-a nas definições de Bluetooth do sistema.</string>
+    <string name="no_printer_bluetooth_refused">Nenhuma impressora ligada, e as impressoras Bluetooth não podem ser listadas: o acesso a dispositivos próximos não foi permitido.</string>
+    <string name="printers">Impressora:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">O acesso à impressora não foi permitido.</string>
+    <string name="density">Intensidade: %1$d (de 0 a 5)</string>
+    <string name="choose_file">Imprimir uma imagem ou um PDF</string>
+    <string name="test_page">Imprimir uma página de teste</string>
+    <string name="test_line">fooprint — intensidade %1$d</string>
+    <string name="busy">Já há uma impressão em curso.</string>
+    <string name="printing">A imprimir %1$s…</string>
+    <string name="printing_page">A imprimir %1$s, página %2$d de %3$d…</string>
+    <string name="printed">Impresso: %1$s</string>
+    <string name="failed">Não impresso: %1$s</string>
+    <string name="print_failed">A impressão falhou.</string>
+    <string name="how_to">A partir de qualquer aplicação, a impressora aparece também no menu «Imprimir», depois de ativado este serviço de impressão nas definições do sistema (Dispositivos ligados, Impressão).\n\nNada sai do telefone exceto para a impressora, por USB ou Bluetooth: esta aplicação não tem acesso à rede.</string>
+</resources>

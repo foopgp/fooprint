@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Nessuna stampante. Collegala alla porta USB del telefono o associala nelle impostazioni Bluetooth del sistema.</string>
+    <string name="no_printer_bluetooth_refused">Nessuna stampante collegata, e le stampanti Bluetooth non possono essere elencate: l\'accesso ai dispositivi nelle vicinanze non è stato consentito.</string>
+    <string name="printers">Stampante:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">L\'accesso alla stampante non è stato consentito.</string>
+    <string name="density">Intensità: %1$d (da 0 a 5)</string>
+    <string name="choose_file">Stampa un\'immagine o un PDF</string>
+    <string name="test_page">Stampa una pagina di prova</string>
+    <string name="test_line">fooprint — intensità %1$d</string>
+    <string name="busy">È già in corso una stampa.</string>
+    <string name="printing">Stampa di %1$s…</string>
+    <string name="printing_page">Stampa di %1$s, pagina %2$d di %3$d…</string>
+    <string name="printed">Stampato: %1$s</string>
+    <string name="failed">Non stampato: %1$s</string>
+    <string name="print_failed">La stampa non è riuscita.</string>
+    <string name="how_to">Da qualsiasi applicazione, la stampante compare anche nel menu «Stampa», una volta attivato questo servizio di stampa nelle impostazioni del sistema (Dispositivi connessi, Stampa).\n\nNulla lascia il telefono se non verso la stampante, via USB o Bluetooth: questa applicazione non ha accesso alla rete.</string>
+</resources>

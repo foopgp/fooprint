@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Немає принтера. Підключіть його до USB-порту телефона або створіть пару в налаштуваннях Bluetooth системи.</string>
+    <string name="no_printer_bluetooth_refused">Принтер не підключено, а принтери Bluetooth неможливо показати: доступ до пристроїв поблизу не дозволено.</string>
+    <string name="printers">Принтер:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">Доступ до принтера не дозволено.</string>
+    <string name="density">Насиченість: %1$d (від 0 до 5)</string>
+    <string name="choose_file">Надрукувати зображення або PDF</string>
+    <string name="test_page">Надрукувати тестову сторінку</string>
+    <string name="test_line">fooprint — насиченість %1$d</string>
+    <string name="busy">Друк уже триває.</string>
+    <string name="printing">Друк %1$s…</string>
+    <string name="printing_page">Друк %1$s, сторінка %2$d з %3$d…</string>
+    <string name="printed">Надруковано: %1$s</string>
+    <string name="failed">Не надруковано: %1$s</string>
+    <string name="print_failed">Друк не вдався.</string>
+    <string name="how_to">З будь-якого застосунку принтер є також у меню «Друк», щойно цю службу друку ввімкнено в налаштуваннях системи (Підключені пристрої, Друк).\n\nНіщо не залишає телефон, окрім як до принтера, через USB або Bluetooth: застосунок не має доступу до мережі.</string>
+</resources>

@@ -1,0 +1,1 @@
+Imprima por USB ou Bluetooth em impressoras sem verdadeiro controlador Android.

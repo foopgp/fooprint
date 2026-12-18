@@ -1,0 +1,1 @@
+Drukuj przez USB lub Bluetooth na drukarkach bez prawdziwego sterownika Android.

@@ -1,0 +1,1 @@
+Stampa via USB o Bluetooth su stampanti senza un vero driver Android.

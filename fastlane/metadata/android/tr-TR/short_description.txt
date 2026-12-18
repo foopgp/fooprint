@@ -1,0 +1,1 @@
+Gerçek Android sürücüsü olmayan yazıcılara USB ya da Bluetooth ile yazdırın.

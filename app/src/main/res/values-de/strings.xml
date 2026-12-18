@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Kein Drucker. Schließen Sie ihn an den USB-Anschluss des Telefons an oder koppeln Sie ihn in den Bluetooth-Einstellungen des Systems.</string>
+    <string name="no_printer_bluetooth_refused">Kein Drucker angeschlossen, und Bluetooth-Drucker können nicht aufgelistet werden: Der Zugriff auf Geräte in der Nähe wurde nicht erlaubt.</string>
+    <string name="printers">Drucker:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">Der Zugriff auf den Drucker wurde nicht erlaubt.</string>
+    <string name="density">Druckstärke: %1$d (0 bis 5)</string>
+    <string name="choose_file">Ein Bild oder ein PDF drucken</string>
+    <string name="test_page">Eine Testseite drucken</string>
+    <string name="test_line">fooprint — Druckstärke %1$d</string>
+    <string name="busy">Ein Druck läuft bereits.</string>
+    <string name="printing">%1$s wird gedruckt…</string>
+    <string name="printing_page">%1$s wird gedruckt, Seite %2$d von %3$d…</string>
+    <string name="printed">Gedruckt: %1$s</string>
+    <string name="failed">Nicht gedruckt: %1$s</string>
+    <string name="print_failed">Der Druck ist fehlgeschlagen.</string>
+    <string name="how_to">Aus jeder App ist der Drucker auch im Menü „Drucken“ zu finden, sobald dieser Druckdienst in den Systemeinstellungen aktiviert ist (Verbundene Geräte, Drucken).\n\nNichts verlässt das Telefon außer zum Drucker, per USB oder Bluetooth: Diese App hat keinen Netzwerkzugriff.</string>
+</resources>

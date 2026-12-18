@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_printer">Κανένας εκτυπωτής. Συνδέστε τον στη θύρα USB του τηλεφώνου ή κάντε σύζευξη από τις ρυθμίσεις Bluetooth του συστήματος.</string>
+    <string name="no_printer_bluetooth_refused">Κανένας εκτυπωτής συνδεδεμένος, και οι εκτυπωτές Bluetooth δεν μπορούν να εμφανιστούν: δεν επιτράπηκε η πρόσβαση σε κοντινές συσκευές.</string>
+    <string name="printers">Εκτυπωτής:</string>
+    <string name="via_bluetooth">%1$s (Bluetooth)</string>
+    <string name="access_refused">Δεν επιτράπηκε η πρόσβαση στον εκτυπωτή.</string>
+    <string name="density">Ένταση εκτύπωσης: %1$d (0 έως 5)</string>
+    <string name="choose_file">Εκτύπωση εικόνας ή PDF</string>
+    <string name="test_page">Εκτύπωση δοκιμαστικής σελίδας</string>
+    <string name="test_line">fooprint — ένταση %1$d</string>
+    <string name="busy">Μια εκτύπωση βρίσκεται σε εξέλιξη.</string>
+    <string name="printing">Εκτύπωση του %1$s…</string>
+    <string name="printing_page">Εκτύπωση του %1$s, σελίδα %2$d από %3$d…</string>
+    <string name="printed">Εκτυπώθηκε: %1$s</string>
+    <string name="failed">Δεν εκτυπώθηκε: %1$s</string>
+    <string name="print_failed">Η εκτύπωση απέτυχε.</string>
+    <string name="how_to">Από οποιαδήποτε εφαρμογή, ο εκτυπωτής βρίσκεται επίσης στο μενού «Εκτύπωση», μόλις ενεργοποιηθεί αυτή η υπηρεσία εκτύπωσης στις ρυθμίσεις του συστήματος (Συνδεδεμένες συσκευές, Εκτύπωση).\n\nΤίποτα δεν φεύγει από το τηλέφωνο παρά μόνο προς τον εκτυπωτή, μέσω USB ή Bluetooth: η εφαρμογή δεν έχει πρόσβαση στο δίκτυο.</string>
+</resources>

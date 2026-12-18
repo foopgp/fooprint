@@ -1,0 +1,10 @@
+fooprint druckt von einem Android-Telefon auf Druckern, die ihre Hersteller ohne echten Android-Treiber gelassen haben. Der erste unterstützte ist der PeriPage A40, ein A4-Thermodrucker.
+
+• Der Drucker wird per USB an das Telefon angeschlossen oder in den Einstellungen des Telefons per Bluetooth gekoppelt.
+• Drucken Sie ein PDF oder ein Bild aus der App, oder aus jeder anderen App, indem Sie die Datei an fooprint teilen.
+• Aktivieren Sie den Dienst einmal (Einstellungen › Verbundene Geräte › Drucken), und der Drucker steht im Menü Drucken jeder App.
+• Eine Testseite und die Druckstärke, von 0 bis 5.
+
+Keine Netzwerkberechtigung, kein Konto, keine Werbung: Was Sie drucken, verlässt das Telefon nur in Richtung Drucker. Bluetooth-Drucker sind die bereits in den Systemeinstellungen gekoppelten: keine Suche, kein Standort.
+
+fooprint ist freie Software unter der Lizenz GPL-3.0, herausgegeben vom Verein foopgp.

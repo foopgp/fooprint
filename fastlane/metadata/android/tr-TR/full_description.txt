@@ -1,0 +1,10 @@
+fooprint, üreticilerinin gerçek bir Android sürücüsü olmadan bıraktığı yazıcılara bir Android telefondan yazdırır. Desteklenen ilk yazıcı, A4 termal yazıcı PeriPage A40'tır.
+
+• Yazıcı telefona USB ile bağlanır ya da telefonun ayarlarından Bluetooth ile eşlenir.
+• Uygulamadan ya da dosyayı fooprint ile paylaşarak başka herhangi bir uygulamadan bir PDF veya resim yazdırın.
+• Hizmeti bir kez etkinleştirin (Ayarlar › Bağlı cihazlar › Yazdırma), yazıcı tüm uygulamaların Yazdır menüsünde görünür.
+• Bir test sayfası ve 0 ile 5 arasında baskı koyuluğu.
+
+Ağ izni yok, hesap yok, reklam yok: yazdırdığınız şey telefondan yalnızca yazıcıya gitmek için çıkar. Bluetooth yazıcılar, sistem ayarlarında zaten eşlenmiş olanlardır: tarama yok, konum yok.
+
+fooprint, foopgp derneği tarafından yayımlanan, GPL-3.0 lisanslı özgür bir yazılımdır.
